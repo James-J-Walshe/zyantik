@@ -78,6 +78,11 @@ class PortfolioDashboard {
             case 'comparison':
                 this.renderComparison(projects);
                 break;
+            case 'riskvalue':
+                if (window.riskValueManager) {
+                    window.riskValueManager.render();
+                }
+                break;
         }
     }
 

@@ -656,3 +656,45 @@
         page-break-inside: avoid;
     }
 }
+
+/* ==========================================================================
+   RISK & VALUE TAB (evaluations from the Business Value Evaluator, /bve/)
+   ========================================================================== */
+
+.rv-hint {
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-4);
+}
+
+.rv-hint a { color: var(--brand-dark); }
+
+.rv-quadrant { max-width: 680px; margin: 0 auto; }
+.rv-quadrant svg { width: 100%; height: auto; display: block; }
+
+.rv-table-scroll { overflow-x: auto; }
+
+.rv-link-select {
+    font-family: inherit;
+    font-size: var(--text-sm);
+    padding: 4px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    max-width: 240px;
+}
+
+.rv-badge {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    padding: 2px 10px;
+    white-space: nowrap;
+}
+
+.rv-badge.rv-safe-bet { color: var(--success); background: var(--success-bg); border: 1px solid var(--success-border); }
+.rv-badge.rv-strategic-bet { color: var(--warning); background: var(--warning-bg); border: 1px solid var(--warning-border); }
+.rv-badge.rv-fill-in { color: var(--info); background: var(--info-bg); border: 1px solid var(--info-border); }
+.rv-badge.rv-question-mark { color: var(--danger); background: var(--danger-bg); border: 1px solid var(--danger-border); }

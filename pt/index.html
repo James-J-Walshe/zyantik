@@ -73,6 +73,12 @@
                     </svg>
                     Cost Timeline
                 </button>
+                <button class="tab-btn" data-tab="riskvalue">
+                    <svg viewBox="0 0 24 24" style="width: 20px; height: 20px;">
+                        <path d="M12,3C10.73,3 9.6,3.8 9.18,5H3V7H4.95L2,14C1.53,16 3,17 5.5,17C8,17 9.56,16 9,14L6.05,7H9.17C9.5,7.85 10.15,8.5 11,8.83V20H2V22H22V20H13V8.82C13.85,8.5 14.5,7.85 14.82,7H17.95L15,14C14.53,16 16,17 18.5,17C21,17 22.56,16 22,14L19.05,7H21V5H14.83C14.4,3.8 13.27,3 12,3Z" fill="currentColor"/>
+                    </svg>
+                    Risk &amp; Value
+                </button>
                 <button class="tab-btn" data-tab="comparison">
                     <svg viewBox="0 0 24 24" style="width: 20px; height: 20px;">
                         <path d="M9,5V9H21V5M9,19H21V15H9M9,14H21V10H9M4,9H8V5H4M4,19H8V15H4M4,14H8V10H4V14Z" fill="currentColor"/>
@@ -209,6 +215,36 @@
                 </div>
             </div>
 
+            <!-- Risk & Value Tab -->
+            <div id="riskvalue-tab" class="tab-content">
+                <div class="content">
+                    <div class="section-actions">
+                        <h2>Risk &amp; Value</h2>
+                        <button id="importEvaluationsBtn" class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; margin-right: 8px;">
+                                <path d="M9,16V10H5L12,3L19,10H15V16H9M5,20V18H19V20H5Z" fill="currentColor"/>
+                            </svg>
+                            Import Evaluations
+                        </button>
+                        <input type="file" id="evaluationFileInput" accept=".json" style="display: none;">
+                    </div>
+                    <p class="rv-hint">Initiative evaluations from the <a href="/bve/">Business Value Evaluator</a>
+                        (saved in this browser, or imported from a JSON export) linked to the detailed cost estimates
+                        loaded into this portfolio. Bubble size shows the estimated cost.</p>
+                    <div id="rvStatus" class="upload-status" style="display: none;"></div>
+
+                    <div class="dashboard-section">
+                        <h3>Portfolio Quadrant</h3>
+                        <div id="riskValueQuadrant" class="rv-quadrant"></div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h3>Evaluated Initiatives</h3>
+                        <div id="evaluationsTable"></div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Project Comparison Tab -->
             <div id="comparison-tab" class="tab-content">
                 <div class="content">
@@ -241,6 +277,8 @@
     <script src="modules/portfolio_manager.js"></script>
     <script src="modules/portfolio_cost_calculator.js"></script>
     <script src="modules/portfolio_dashboard.js"></script>
+    <script src="modules/risk_value_quadrant.js"></script>
+    <script src="modules/risk_value_manager.js"></script>
     <script src="modules/analytics_manager.js"></script>
     <script src="modules/portfolio_init.js"></script>
 

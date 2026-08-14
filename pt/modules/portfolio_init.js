@@ -57,6 +57,15 @@ class PortfolioInitManager {
                 console.error('❌ Dashboard not available');
             }
 
+            // Step 4b: Initialize Risk & Value Manager
+            console.log('Step 4b: Initializing Risk & Value Manager...');
+            if (window.riskValueManager && typeof window.riskValueManager.initialize === 'function') {
+                window.riskValueManager.initialize();
+                console.log('✓ Risk & Value Manager initialized');
+            } else {
+                console.warn('⚠️ Risk & Value Manager not available');
+            }
+
             // Step 5: Initialize Analytics Manager
             // Runs after the UI modules so its event hooks find the rendered DOM
             console.log('Step 5: Initializing Analytics Manager...');
