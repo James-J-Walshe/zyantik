@@ -26,12 +26,20 @@ class RiskValueManager {
     }
 
     initialize() {
+        if (this.initialized) return;
         console.log('⚖️ Initializing Risk & Value Manager...');
         const importBtn = document.getElementById('importEvaluationsBtn');
         const importInput = document.getElementById('evaluationFileInput');
         if (importBtn && importInput) {
             importBtn.addEventListener('click', () => importInput.click());
             importInput.addEventListener('change', (e) => this.handleImportFile(e));
+        }
+        // Render on our own tab click too, so the tab keeps working even when a
+        // browser still has a pre-Risk-&-Value portfolio_dashboard.js cached
+        // (GitHub Pages caches JS for 10 minutes).
+        const tabBtn = document.querySelector('.tab-btn[data-tab="riskvalue"]');
+        if (tabBtn) {
+            tabBtn.addEventListener('click', () => this.render());
         }
         this.initialized = true;
         console.log('✓ Risk & Value Manager initialized');
@@ -238,4 +246,14 @@ class RiskValueManager {
 }
 
 window.riskValueManager = new RiskValueManager();
+
+// Self-initialize as a fallback: portfolio_init.js normally calls initialize(),
+// but a stale cached copy of it (pre-Risk-&-Value) never would, leaving the
+// Import button dead. initialize() is guarded, so running twice is harmless.
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => window.riskValueManager.initialize());
+} else {
+    window.riskValueManager.initialize();
+}
+
 console.log('⚖️ Risk & Value Manager module loaded');
