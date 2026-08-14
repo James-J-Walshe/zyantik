@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Value Evaluator | Zyantik</title>
+    <!-- Issue #6: explicit icon links; without these the browser requests
+         /favicon.ico on every page load and logs a 404. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/zyantik-logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="header-content">
+                <div class="header-left">
+                    <!-- Apps launcher: back to the tab home page -->
+                    <a class="apps-home-link" href="/apps/" title="Zyantik Apps home">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="currentColor">
+                            <circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/>
+                            <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+                            <circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>
+                        </g></svg>
+                    </a>
+                    <div class="header-logo">
+                        <img src="images/zyantik-logo.png" alt="Zyantik Logo">
+                    </div>
+                    <div class="header-divider"></div>
+                    <h1 class="header-title">Business Value Evaluator</h1>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="evaluate">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" fill="currentColor"/></svg>
+                Evaluate
+            </button>
+            <button class="tab-btn" data-tab="initiatives">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z" fill="currentColor"/></svg>
+                Initiatives
+            </button>
+            <button class="tab-btn" data-tab="admin">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z" fill="currentColor"/></svg>
+                Admin
+            </button>
+        </nav>
+
+        <!-- Evaluate Tab -->
+        <div id="evaluate-tab" class="tab-content active">
+            <div class="content">
+                <div class="panel">
+                    <h2 id="evaluateHeading">Evaluate an initiative</h2>
+                    <p class="panel-hint">A quick pre-business-case assessment: answer the questions below to place the initiative on a risk / reward quadrant.</p>
+                    <div class="initiative-fields">
+                        <div class="field">
+                            <label for="initiativeName">Initiative name</label>
+                            <input type="text" id="initiativeName" placeholder="e.g. CRM replacement">
+                        </div>
+                        <div class="field">
+                            <label for="initiativeDescription">Description (optional)</label>
+                            <textarea id="initiativeDescription" rows="1" placeholder="One or two lines on what the initiative is"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="questionSections"></div>
+
+                <div class="panel">
+                    <h2>Result</h2>
+                    <div class="result-panel">
+                        <div>
+                            <div class="score-bars">
+                                <div>
+                                    <div class="score-bar-label"><span>Value score</span><span id="valueScoreNum">-</span></div>
+                                    <div class="score-bar-track"><div id="valueScoreFill" class="score-bar-fill value-fill"></div></div>
+                                </div>
+                                <div>
+                                    <div class="score-bar-label"><span>Risk score</span><span id="riskScoreNum">-</span></div>
+                                    <div class="score-bar-track"><div id="riskScoreFill" class="score-bar-fill risk-fill"></div></div>
+                                </div>
+                            </div>
+                            <div id="categoryReadout" class="category-readout"></div>
+                            <p id="progressNote" class="progress-note"></p>
+                            <div class="evaluate-actions">
+                                <button id="saveEvaluationBtn" class="btn btn-primary" disabled>Save evaluation</button>
+                                <button id="clearEvaluationBtn" class="btn">Clear</button>
+                            </div>
+                        </div>
+                        <div class="quadrant-wrap" id="evaluateQuadrant"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Initiatives Tab -->
+        <div id="initiatives-tab" class="tab-content">
+            <div class="content">
+                <div class="section-actions">
+                    <h2>Evaluated initiatives</h2>
+                    <div class="action-group">
+                        <button id="importEvaluationsBtn" class="btn">Import JSON</button>
+                        <button id="exportEvaluationsBtn" class="btn btn-primary">Export JSON</button>
+                        <input type="file" id="importEvaluationsInput" accept=".json" style="display:none">
+                    </div>
+                </div>
+                <div id="initiativesList"></div>
+                <div class="panel" style="margin-top: var(--space-5);">
+                    <h2>Portfolio quadrant</h2>
+                    <p class="panel-hint">Evaluations saved in this browser are also visible in the
+                        <a href="/pt/">Portfolio Cost Management</a> tool (Risk &amp; Value tab), where they can be
+                        linked to detailed cost estimates. Use Export / Import JSON to move them between machines.</p>
+                    <div class="quadrant-wrap" id="initiativesQuadrant"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Tab -->
+        <div id="admin-tab" class="tab-content">
+            <div class="content">
+                <div id="adminLocked" class="panel admin-locked" style="display:none">
+                    <h2>Admin locked</h2>
+                    <p class="panel-hint">Enter the admin PIN to edit questions and weightings.</p>
+                    <div class="field">
+                        <input type="password" id="adminPinInput" placeholder="Admin PIN">
+                        <button id="adminUnlockBtn" class="btn btn-primary">Unlock</button>
+                    </div>
+                </div>
+
+                <div id="adminPanel">
+                    <div class="section-actions">
+                        <h2>Questions &amp; weightings</h2>
+                    </div>
+                    <div class="admin-note">
+                        Weightings control how much each question contributes to its dimension score
+                        (score = weighted average of the answer scores, 0&#8211;100). Changes apply to new
+                        evaluations; use &#8220;Re-score saved initiatives&#8221; to apply them retrospectively.
+                        Settings are stored in this browser &#8211; use Export / Import config to share them.
+                    </div>
+                    <div class="admin-actions">
+                        <button id="adminSaveBtn" class="btn btn-primary">Save changes</button>
+                        <button id="adminRescoreBtn" class="btn">Re-score saved initiatives</button>
+                        <button id="adminExportConfigBtn" class="btn">Export config</button>
+                        <button id="adminImportConfigBtn" class="btn">Import config</button>
+                        <input type="file" id="adminImportConfigInput" accept=".json" style="display:none">
+                        <button id="adminPinBtn" class="btn">Set / change PIN</button>
+                        <button id="adminResetBtn" class="btn btn-danger">Reset to defaults</button>
+                    </div>
+                    <div id="adminQuestions"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="alertContainer" class="alert-container"></div>
+        <footer>&copy; Zyantik &middot; Business Value Evaluator</footer>
+    </div>
+
+    <script src="js/bve_store.js"></script>
+    <script src="js/quadrant.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => window.bveApp.initialize());
+        } else {
+            window.bveApp.initialize();
+        }
+    </script>
+</body>
+</html>
