@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project and Portfolio Manager | Zyantik</title>
+    <meta name="description" content="Manage projects, risks, issues, schedules and costs, and roll them up into one portfolio dashboard.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/zyantik-logo.png">
+    <!-- The version query gives returning visitors the new files straight after a deploy. Bump it on every release. -->
+    <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <!-- Apps launcher: back to the apps home page -->
+            <a class="apps-home-link" href="/apps/" title="Zyantik Apps home" aria-label="Zyantik Apps home">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="currentColor">
+                    <circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/>
+                    <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+                    <circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>
+                </g></svg>
+            </a>
+            <div class="header-logo"><img src="images/zyantik-logo.png" alt="Zyantik Logo"></div>
+            <div class="header-divider"></div>
+            <span class="header-title">Project and Portfolio Manager</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-sm" data-act="import">Import</button>
+            <button class="btn btn-sm" data-act="export">Export</button>
+            <input type="file" id="importFile" accept=".json" hidden>
+        </div>
+    </header>
+
+    <nav class="tab-navigation" aria-label="Main">
+        <a class="tab-btn" href="#/dashboard">Dashboard</a>
+        <a class="tab-btn" href="#/structure">Portfolios</a>
+        <a class="tab-btn" href="#/projects">Projects</a>
+        <a class="tab-btn" href="#/schedule">Schedule</a>
+        <a class="tab-btn" href="#/finance">Finance</a>
+        <a class="tab-btn" href="#/risks">Risks</a>
+        <a class="tab-btn" href="#/issues">Issues</a>
+        <a class="tab-btn" href="#/guide">What good looks like</a>
+        <a class="tab-btn" href="#/settings">Settings</a>
+    </nav>
+
+    <div id="notice" class="notice" role="status" hidden></div>
+    <main id="main" tabindex="-1"><noscript>This tool runs in your browser and needs JavaScript switched on.</noscript></main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="tip" class="tip" role="tooltip" hidden></div>
+    <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+
+    <script src="js/model.js?v=1"></script>
+    <script src="js/calc.js?v=1"></script>
+    <script src="js/store.js?v=1"></script>
+    <script src="js/guide.js?v=1"></script>
+    <script src="js/sample.js?v=1"></script>
+    <script src="js/ui.js?v=1"></script>
+    <script src="js/forms.js?v=1"></script>
+    <script src="js/app.js?v=1"></script>
+</body>
+</html>
